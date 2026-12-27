@@ -22,7 +22,7 @@
  --big:800 1em/.92 Archivo,"Arial Narrow",Impact,sans-serif;--it:italic 600 1em/1.05 "Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:linear-gradient(rgba(5,3,3,.94),rgba(5,3,3,.94)),url(media/grain.webp) 0 0/220px var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 img,video{display:block;max-width:100%}
@@ -37,7 +37,7 @@ img,video{display:block;max-width:100%}
 .btn:focus-visible{border-radius:999px}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 
-.nav{position:sticky;top:0;z-index:30;background:rgba(5,3,3,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav{position:sticky;top:0;z-index:30;background:rgba(12,10,10,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .nav .w{display:flex;justify-content:space-between;align-items:center;height:64px}
 .logo{font:var(--it);font-size:29px;padding-bottom:4px}
 .nav nav{display:flex;align-items:center;gap:28px;font-size:14px;color:var(--mute)}
@@ -53,6 +53,9 @@ img,video{display:block;max-width:100%}
 @keyframes up{from{transform:translateY(26px)}}
 h1{font:var(--it);font-size:clamp(46px,7cqw,84px);line-height:.98;letter-spacing:-.015em;margin-top:calc(min(41cqw,34svh)*-.42);position:relative;text-shadow:0 2px 26px rgba(60,8,4,.7)}
 .lead{font-size:19px;max-width:590px;margin:18px 0 24px;text-wrap:balance}
+.lead a,.clip a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.free{font-size:15px;margin-top:14px;opacity:.85;text-wrap:balance}
+.note.clip{margin:-10px 0 0}
 
 section{padding-top:96px!important;padding-bottom:20px!important}
 #work{padding-top:64px!important;padding-bottom:90px!important}
@@ -75,7 +78,7 @@ h2{font:var(--big);font-size:clamp(46px,6.4vw,82px);text-transform:uppercase;let
 .v:focus-visible{border-radius:16px}
 figcaption b{display:block;margin-top:12px;font-weight:600;line-height:1.35}
 figcaption span{font-size:14px;color:var(--mute)}
-.works.a{grid-template-columns:81fr 256fr;align-items:start}
+.works.a{grid-template-columns:81fr 81fr 256fr;align-items:start}
 .wide video{aspect-ratio:16/9}
 
 
@@ -147,9 +150,8 @@ dialog::backdrop{background:rgba(5,3,3,.93)}
  .works:not(.a){display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 calc(var(--x)*-1);padding:4px var(--x) 10px;scroll-padding:var(--x);scrollbar-width:none}
  .works::-webkit-scrollbar{display:none}
  .works:not(.a) figure{flex:0 0 min(62vw,270px);scroll-snap-align:start}
- .works.a{grid-template-columns:1fr}
- .works.a figure:first-child{order:1}
- .works.a figure:first-child video{aspect-ratio:4/5}
+ .works.a{grid-template-columns:1fr 1fr}
+ .wide{order:-1;grid-column:1/-1}
  .works.t figure{flex-basis:min(78vw,320px)}
  .steps{grid-template-columns:1fr 1fr;gap:40px 28px}
  .split{grid-template-columns:1fr}
@@ -176,6 +178,24 @@ dialog::backdrop{background:rgba(5,3,3,.93)}
  .pills{grid-template-columns:1fr 1fr}
  .ways a{grid-template-columns:104px minmax(0,1fr);font-size:17px}
 }
+.glow:after{content:"";position:absolute;inset:0;z-index:-1;background:url(media/grain.webp) 0 0/220px;opacity:.06;pointer-events:none}
+h2{word-spacing:.09em}
+@media (min-width:981px){
+ .hero h1{font-size:clamp(46px,min(7cqw,8.2svh),84px)}
+ .hd{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ .hd h2:only-child{grid-column:1/-1}
+ .split .hd{display:block}
+}
+.nb{white-space:nowrap}
+@media (max-width:560px){
+ .hero{padding-top:8px}
+ .lead{margin:8px 0 14px}
+ .free{margin-top:10px;line-height:1.35}
+ .hd p{text-wrap:balance}
+ #order{scroll-margin-top:-44px}
+ .glow:not(.end){background:linear-gradient(#050303,#330c08 22%,#64110b 46%,#b8291a 66%,#4a0e09 86%,#050303)}
+}
+@supports (width:1cqw) and (height:1svh){@media (max-width:560px) and (min-height:600px){.hero img{width:calc(var(--n)*2.3)}h1{margin-top:calc(min(41cqw,34svh)*-.58)}}}
 /* iOS 15 и старые Android: нет cqw и svh */
 @supports not ((width:1cqw) and (height:1svh)){.name,.hero img{--n:min(35vw,34vh)}h1{font-size:clamp(46px,6vw,78px);margin-top:calc(min(35vw,34vh)*-.42)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
@@ -191,8 +211,9 @@ dialog::backdrop{background:rgba(5,3,3,.93)}
  <p class="name" aria-hidden="true">DAVYD</p>
  <img src="media/davyd.webp" width="969" height="816" alt="Davyd, video editor" fetchpriority="high">
  <h1>raw footage in, <br class="m">finished reels out</h1>
- <p class="lead">Reels, product ads and motion graphics for creators, shops and apps. No footage? I can make it with AI.</p>
+ <p class="lead">Reels, product ads and motion graphics for creators, shops and apps. <a href="#ai">No footage?</a> I can make it with AI.</p>
  <div class="btns"><a class="btn p" href="#order">Start a project</a><a class="btn" href="#work">See my work</a></div>
+ <p class="free">Send a clip or an idea. I’ll tell you what I’d do with it, free.</p>
 </div></div>
 
 <section id="work" class="w">
@@ -206,7 +227,7 @@ dialog::backdrop{background:rgba(5,3,3,.93)}
 </div>
 
 <section id="clients" class="w">
- <div class="hd"><h2>Client work</h2><p>Videos I made for clients: two talking-head edits, a burger brand and a fitness app.</p></div>
+ <div class="hd"><h2>Client work</h2><p>Videos I made for clients: two <span class="nb">talking-head</span> edits, a burger ad and a video for a fitness app.</p></div>
  <div class="works">
   <figure><button class="v" data-v="podcast" data-pick="Short-form edit" aria-label="Play: Podcast clip"><video poster="media/podcast.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Podcast clip</b><span>Zooms, keyword captions</span></figcaption></figure>
   <figure><button class="v" data-v="talking" data-pick="Edit + motion" aria-label="Play: Talking-head ad"><video poster="media/talking.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Talking-head ad</b><span>Captions, motion, sound</span></figcaption></figure>
@@ -216,9 +237,10 @@ dialog::backdrop{background:rgba(5,3,3,.93)}
 </section>
 
 <section id="ai" class="w">
- <div class="hd"><h2>No footage?</h2><p>Then I make the shots with AI. Nothing in these two ads was filmed.</p></div>
+ <div class="hd"><h2>No footage?</h2><p>Then I make the shots with AI. Nothing in these three ads was filmed.</p></div>
  <div class="works a">
-  <figure><button class="v" data-v="foundation" data-pick="AI UGC" aria-label="Play: Foundation ad"><video poster="media/foundation.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Foundation ad</b><span>AI presenter, phone-video style</span></figcaption></figure>
+  <figure><button class="v" data-v="foundation" data-pick="AI UGC" aria-label="Play: Foundation ad"><video poster="media/foundation.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Foundation ad</b><span>Shot-on-a-phone look</span></figcaption></figure>
+  <figure><button class="v" data-v="serum" data-pick="AI UGC" aria-label="Play: Face serum ad"><video poster="media/serum.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Face serum ad</b><span>AI presenter talking</span></figcaption></figure>
   <figure class="wide"><button class="v" data-v="trezz" data-pick="AI video" aria-label="Play: Soda ad"><video poster="media/trezz.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Soda ad</b><span>AI product video</span></figcaption></figure>
  </div>
 </section>
@@ -227,10 +249,10 @@ dialog::backdrop{background:rgba(5,3,3,.93)}
  <div class="hd"><h2>What I can make for you</h2></div>
  <div>
   <a class="offer" href="#order" data-pick="Short-form edit"><img src="media/podcast.jpg" width="60" height="80" alt="" loading="lazy"><span><b>short-form edit</b><span>You send the footage. I cut it and add captions, sound and color. Long recording? I can find the best moments in it.</span></span><small>usually 1–2 days</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <a class="offer" href="#order" data-pick="Motion design"><img src="media/t_motion.jpg" width="60" height="80" alt="" loading="lazy"><span><b>motion design</b><span>Animated text and graphics for your product or idea.</span></span><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="offer" href="#order" data-pick="Motion design"><img src="media/t_motion.jpg" width="60" height="80" alt="" loading="lazy"><span><b>motion design</b><span>Animated text and graphics for your product, app or launch.</span></span><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   <a class="offer" href="#order" data-pick="Edit + motion"><img src="media/t_edit.jpg" width="60" height="80" alt="" loading="lazy"><span><b>edit + motion</b><span>Your footage and custom animation together in one video.</span></span><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <a class="offer" href="#order" data-pick="AI video"><img src="media/burger.jpg" width="60" height="80" alt="" loading="lazy"><span><b>AI video</b><span>A short ad or a short story, no filming needed. For ads I can make a few different openings to test.</span></span><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  <a class="offer" href="#order" data-pick="AI UGC"><img src="media/foundation.jpg" width="60" height="80" alt="" loading="lazy"><span><b>AI UGC</b><span>An AI presenter shows your product and talks about it, as if filmed on a phone.</span></span><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="offer" href="#order" data-pick="AI video"><img src="media/burger.jpg" width="60" height="80" alt="" loading="lazy"><span><b>AI video</b><span>A short ad or a short story, no filming needed. For ads, I can make a few different hooks to test.</span></span><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="offer" href="#order" data-pick="AI UGC"><img src="media/foundation.jpg" width="60" height="80" alt="" loading="lazy"><span><b>AI UGC</b><span>An AI presenter shows your product and talks about it, in a video that looks like it was shot on a phone.</span></span><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
  </div>
 </section>
 
@@ -246,7 +268,7 @@ dialog::backdrop{background:rgba(5,3,3,.93)}
 
 <section id="order" class="split w">
  <div class="hd"><h2>Tell me about your video</h2>
-  <p>A couple of sentences is enough. <b>Not sure what you need?</b> Send a clip or an idea and I’ll tell you what I’d do with it, free.</p>
+  <p>A couple of sentences is enough. <b>Not sure what you need?</b> Pick “Not sure yet” and I’ll help you choose.</p>
   <p>Don’t want to fill in a form?</p>
   <div class="btns"><a class="btn sm" href="https://wa.me/380635227711?text=Hi%20Davyd%2C%20I%20need%20a%20video">Message me on WhatsApp</a><a class="btn sm" href="https://ig.me/m/davyd.edits">Instagram</a></div></div>
  <form id="form">
@@ -260,6 +282,7 @@ dialog::backdrop{background:rgba(5,3,3,.93)}
    <label><input type="radio" name="Service" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
   <label class="f full">About the video<textarea name="Project" required maxlength="1500" placeholder="What’s it for? How long should it be? What style do you like?"></textarea></label>
   <label class="f full">Link to footage or product <span class="opt">optional</span><input name="Link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Google Drive, Dropbox, your shop…"></label>
+  <p class="note full clip">Got a clip on your phone? Send it to me on <a href="https://wa.me/380635227711?text=Hi%20Davyd%2C%20I%20need%20a%20video">WhatsApp</a> or <a href="https://ig.me/m/davyd.edits">Instagram</a>.</p>
   <label class="f full">Where should I reply?<input name="Reply to" id="reply" required autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Email, WhatsApp or @Instagram"></label>
   <label class="f">Name <span class="opt">optional</span><input name="Name" autocomplete="name"></label>
   <label class="f">Budget <span class="opt">optional</span><input name="Budget" placeholder="A rough number"></label>
@@ -274,19 +297,20 @@ dialog::backdrop{background:rgba(5,3,3,.93)}
  <div>
  <details><summary>How much does it cost?</summary><p>It depends on the length, the style and how much work the video needs. Tell me your idea, and your budget if you have one. You get a price before I start.</p></details>
  <details><summary>How long does it take?</summary><p>A short edit usually takes 1–2 days, counted from when I have your footage and the first payment. Motion design and AI videos can take longer, so you get the exact date together with the price.</p></details>
+ <details><summary>I have hours of footage. Can you use it?</summary><p>Yes. Send me the whole recording. I’ll find the best moments and cut them into short clips. It takes longer than a single short edit, so I’ll check the length first and then give you a price and a date.</p></details>
  <details><summary>What if I don’t like the first version?</summary><p>Tell me what’s off and I’ll change it. Two rounds of changes are included. Send all your notes for a round in one message. Need more after that? I’ll tell you the price first.</p></details>
  <details><summary>How do I pay?</summary><p>By bank card or crypto. Half before I start, half when you’re happy with the video. You see the full video with a watermark first, and get the clean file after the second payment.</p></details>
  <details><summary>Can we work together every month?</summary><p>Yes. Start with one video. If you like it, we’ll agree on how many you need a month and when you get them. One-off videos are welcome too.</p></details>
  <details><summary>Who will I be talking to?</summary><p>Me. I’m Davyd, a video editor based in Budapest. No agency in between. You can reach me on Instagram, WhatsApp, Telegram or by email, in English, Ukrainian or Russian. I reply within a day.</p></details>
  <details><summary>What do I need to send?</summary><p>For an edit, a Google Drive, Dropbox or WeTransfer link to your footage. For an AI video, a link to your product or a few clear photos, so it looks like the real thing. You can also send them after we talk.</p></details>
  <details><summary>What happens to my footage?</summary><p>I use it only for your video. If I’d like to show the result in my portfolio, I’ll ask you first.</p></details>
- <details><summary>Does AI UGC look real?</summary><p>It’s made to look like a video shot on a phone, and the foundation ad above shows the level you can expect. The presenter is AI, so don’t present it as a real customer review. Some platforms and countries also ask you to label AI ads.</p></details>
+ <details><summary>Does AI UGC look real?</summary><p>It’s made to look like a video shot on a phone, and you can judge for yourself with the foundation and serum ads above. The presenter is AI, so don’t present it as a real customer review. Some platforms and countries also ask you to label AI ads.</p></details>
  </div>
 </section>
 
 <div class="glow end">
 <section id="contact" class="split w">
- <div class="hd"><h2>Or just message me</h2></div>
+ <div class="hd"><h2>Still have a question?</h2><p>Message me. I reply within a day.</p></div>
  <div class="ways">
   <a href="https://ig.me/m/davyd.edits"><span>Instagram</span>@davyd.edits</a>
   <a href="https://wa.me/380635227711?text=Hi%20Davyd%2C%20I%20need%20a%20video"><span>WhatsApp</span>+380 63 522 7711</a>
@@ -317,9 +341,9 @@ const see=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})
 }),{threshold:.35});
 const loops=document.querySelectorAll('.v video'),watch=()=>still||loops.forEach(v=>{see.unobserve(v);see.observe(v)});
 watch();
-let service,after;
+let service,title,after;
 document.querySelectorAll('.v').forEach(b=>b.onclick=()=>{
- service=b.dataset.pick;after=null;
+ service=b.dataset.pick;title=b.nextSibling.querySelector('b').textContent;after=null;
  vid.className=b.parentNode.className?'':'tall';
  vid.poster=`media/${b.dataset.v}.jpg`;vid.src=`media/${b.dataset.v}.mp4`;
  see.disconnect();loops.forEach(v=>v.pause()); // пока открыт ролик, отрывки стоят
@@ -328,12 +352,15 @@ document.querySelectorAll('.v').forEach(b=>b.onclick=()=>{
 // «назад» на телефоне закрывает ролик, а не уводит с сайта
 const shut=()=>history.back();
 if(history.state)history.replaceState(null,'');
-onpopstate=()=>{if(dlg.open)dlg.close()};
+onpopstate=()=>{if(dlg.open)dlg.close();after?.();after=null};
 dlg.oncancel=e=>{e.preventDefault();shut()};
-dlg.onclose=()=>{vid.pause();vid.removeAttribute('src');vid.load();watch();after?.()};
+dlg.onclose=()=>{vid.pause();vid.removeAttribute('src');vid.load();watch()};
 dlg.onclick=e=>{if(e.target===dlg)shut()};
 $('close').onclick=shut;
-$('like').onclick=()=>{pick(service);after=()=>setTimeout(()=>$('order').scrollIntoView(),60);shut()};
+$('like').onclick=()=>{
+ const p=$('form').elements.Project; // своё описание клиента не трогаем
+ if(!p.value.trim()||/^I want one like “[^”]*”\. My video is about:\s*$/.test(p.value))p.value=`I want one like “${title}”. My video is about: `;
+ pick(service);after=()=>setTimeout(()=>$('order').scrollIntoView({behavior:'instant'}),60);shut()};
 vid.onended=()=>vid.load(); // в конце снова обложка, а не чёрный кадр
 // после возврата из WhatsApp телефон может перезагрузить страницу
 try{for(const [k,v] of JSON.parse(sessionStorage.draft||'[]'))$('form').elements[k].value=v}catch{}
