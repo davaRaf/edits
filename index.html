@@ -57,7 +57,7 @@ h1{font:var(--it);font-size:clamp(46px,7cqw,84px);line-height:.98;letter-spacing
 section{padding-top:96px!important;padding-bottom:20px!important}
 #work{padding-top:64px!important;padding-bottom:90px!important}
 .hd{display:flex;justify-content:space-between;align-items:end;gap:10px 28px;flex-wrap:wrap;margin-bottom:30px}
-h2{font:var(--big);font-size:clamp(46px,6.4vw,82px);text-transform:uppercase;letter-spacing:-.005em}
+h2{font:var(--big);font-size:clamp(46px,6.4vw,82px);text-transform:uppercase;letter-spacing:-.005em;text-wrap:balance}
 .hd p{color:var(--mute);max-width:430px;text-wrap:pretty}
 .glow .hd p,.glow figcaption span,.glow .ways span,.glow footer{color:#f3d9d3}
 .end{background:linear-gradient(#050303,#3a0b07 42%,#7d1a10 78%,#a8281b)}
@@ -68,6 +68,7 @@ h2{font:var(--big);font-size:clamp(46px,6.4vw,82px);text-transform:uppercase;let
 .v{display:block;position:relative;width:100%;border-radius:16px;overflow:hidden;background:var(--card);transition:transform .4s var(--ease)}
 .v:hover{transform:translateY(-4px)}
 .v video{width:100%;aspect-ratio:9/16;object-fit:cover;pointer-events:none}
+.works.t video{aspect-ratio:3/4}
 .v i{position:absolute;left:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:rgba(5,3,3,.78);box-shadow:0 0 0 1px rgba(255,255,255,.4);display:grid;place-items:center;transition:transform .25s var(--ease)}
 .v svg{width:20px;fill:#fff;margin-left:2px}
 .v:hover i{transform:scale(1.12)}
@@ -156,7 +157,6 @@ dialog::backdrop{background:rgba(5,3,3,.93)}
  .works.a figure:first-child{order:1}
  .works.a figure:first-child video{aspect-ratio:4/5}
  .works.t figure{flex-basis:min(78vw,320px)}
- .works.t video{aspect-ratio:3/4}
  .steps{grid-template-columns:1fr 1fr;gap:40px 28px}
  .split{grid-template-columns:1fr}
  .split .hd p{max-width:520px}
@@ -220,12 +220,12 @@ dialog::backdrop{background:rgba(5,3,3,.93)}
   <figure><button class="v" data-v="podcast" data-pick="Short-form edit" aria-label="Play: Podcast clip"><video poster="media/podcast.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Podcast clip</b><span>Zooms, keyword captions</span></figcaption></figure>
   <figure><button class="v" data-v="talking" data-pick="Edit + motion" aria-label="Play: Talking-head ad"><video poster="media/talking.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Talking-head ad</b><span>Captions, motion, sound</span></figcaption></figure>
   <figure><button class="v" data-v="burger" data-pick="AI video" aria-label="Play: Burger ad"><video poster="media/burger.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Burger ad</b><span>Every shot made with AI</span></figcaption></figure>
-  <figure><button class="v" data-v="fitdine" data-pick="AI video" aria-label="Play: AI influencer"><video poster="media/fitdine.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>AI influencer</b><span>AI character for the FitDine app</span></figcaption></figure>
+  <figure><button class="v" data-v="fitdine" data-pick="AI video" aria-label="Play: AI influencer"><video poster="media/fitdine.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>AI influencer</b><span>Made for the FitDine app</span></figcaption></figure>
  </div>
  <div class="stats">
   <div><b>345K</b>YouTube Shorts views in the first 18 days</div>
   <div><b>5,235</b>people signed up for FitDine in about 3 weeks</div>
-  <p>I built two AI influencers for FitDine from scratch, and this is what they brought in. Numbers from the FitDine team and public YouTube counters, Nov–Dec 2026.</p>
+  <p>I built two AI influencers for FitDine from scratch. These are the numbers from their launch, from the FitDine team and public YouTube counters, Nov–Dec 2026.</p>
  </div>
  <a class="more" href="https://davaraf.github.io/">see the full portfolio</a>
 </section>
@@ -292,8 +292,8 @@ dialog::backdrop{background:rgba(5,3,3,.93)}
  <details><summary>What if I don’t like the first version?</summary><p>Tell me what’s off and I’ll change it. Two rounds of changes are included. Send all your notes for a round in one message. Need more after that? I’ll tell you the price first.</p></details>
  <details><summary>How do I pay?</summary><p>Half before I start, half when you’re happy with the video. You see the full video with a watermark first, and get the clean file after the second payment.</p></details>
  <details><summary>Can we work together every month?</summary><p>Yes. Start with one video. If you like it, we’ll agree on how many you need a month and when you get them. One-off videos are welcome too.</p></details>
- <details><summary>Who will I be talking to?</summary><p>Me. I’m Davyd, a video editor in Budapest. There’s no agency in between. You can reach me on Instagram, WhatsApp, Telegram or by email, in English, Ukrainian or Russian. I reply within a day.</p></details>
- <details><summary>What do I need to send?</summary><p>For an edit, a Google Drive, Dropbox or WeTransfer link to your footage. For an AI video, a link to your product or a few clear photos, so I can match how it really looks. You can also send them after we talk.</p></details>
+ <details><summary>Who will I be talking to?</summary><p>Me. I’m Davyd, a video editor based in Budapest. No agency in between. You can reach me on Instagram, WhatsApp, Telegram or by email, in English, Ukrainian or Russian. I reply within a day.</p></details>
+ <details><summary>What do I need to send?</summary><p>For an edit, a Google Drive, Dropbox or WeTransfer link to your footage. For an AI video, a link to your product or a few clear photos, so it looks like the real thing. You can also send them after we talk.</p></details>
  <details><summary>What happens to my footage?</summary><p>I use it only for your video. If I’d like to show the result in my portfolio, I’ll ask you first.</p></details>
  <details><summary>Does AI UGC look real?</summary><p>It’s made to look like a video shot on a phone, and the foundation ad above shows the level you can expect. The presenter is AI, so don’t present it as a real customer review. Some platforms and countries also ask you to label AI ads.</p></details>
  </div>
