@@ -187,6 +187,16 @@ h2{word-spacing:.09em}
  .split .hd{display:block}
 }
 .nb{white-space:nowrap}
+/* вопросы: слово Questions едет вместе с прокруткой, строки плотнее */
+#faq .hd{position:sticky;top:88px}
+#faq summary{padding:11px 0;font-size:16px;line-height:1.4}
+#faq summary:after{font-size:22px;line-height:1}
+#faq details p{font-size:15px;padding-bottom:14px}
+@media (max-width:980px){
+ #faq{display:block}
+ #faq .hd{top:64px;z-index:2;margin:0 calc(var(--x)*-1) 6px;padding:12px var(--x);background:linear-gradient(rgba(5,3,3,.94),rgba(5,3,3,.94)),url(media/grain.webp) 0 0/220px var(--bg)}
+ #faq h2{font-size:38px}
+}
 @media (max-width:560px){
  .hero{padding-top:8px}
  .lead{margin:8px 0 14px}
