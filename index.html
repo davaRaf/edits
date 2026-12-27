@@ -4,189 +4,268 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Davyd — Video editor & AI video creator</title>
+<title>davyd.edits — video editing, motion &amp; AI video</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E">
-<meta property="og:title" content="Davyd — Video editor & AI video creator">
-<meta property="og:description" content="Raw footage in. Finished reel out.">
+<meta property="og:title" content="davyd.edits — video editing, motion &amp; AI video">
+<meta property="og:description" content="Raw footage in, finished reels out.">
 <meta property="og:url" content="https://davaraf.github.io/edits/">
 <meta property="og:image" content="https://davaraf.github.io/edits/media/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Short-form edits, motion design and AI video. Start with a single video. Send a brief and I'll reply within a day.">
+<meta name="theme-color" content="#050303">
+<meta name="description" content="Short-form edits, motion design and AI video. Send a clip or an idea and I’ll tell you what I’d do with it, free.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62,800&family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* цвета, шрифт, кнопки и заголовки как в портфолио */
-:root{--bg:#000;--fg:#ededee;--mute:#8b8b90;--line:#1d1d20;--card:#0f0f11;--acc:#e4e4e7;--ease:cubic-bezier(.2,.7,.2,1);--x:max(32px,calc((100vw - 1116px)/2))}
+/* вид постера из «About» в Instagram: чёрный в красный, зерно, узкий Archivo и курсив из подписи */
+:root{--bg:#050303;--fg:#f1ede7;--mute:#a39d98;--line:#262020;--card:#120e0e;--red:#ee4a38;--ease:cubic-bezier(.2,.7,.2,1);--x:max(32px,calc((100vw - 1116px)/2));
+ --big:800 1em/.92 Archivo,"Arial Narrow",Impact,sans-serif;--it:italic 600 1em/1.05 "Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:68px;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:64px;color-scheme:dark}
 body{background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 img,video{display:block;max-width:100%}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:6px}
 .w{padding:0 var(--x)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid #3a3a40;font-size:15px;font-weight:500;white-space:nowrap;transition:background .25s,border-color .25s,transform .25s var(--ease)}
-.btn:hover{border-color:#6b6b70;transform:translateY(-2px)}
-.btn.p{background:var(--acc);color:#000;border-color:var(--acc)}
-.btn.p:hover{background:#fff;border-color:#fff}
-.btn.sm{min-height:36px;padding:0 16px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid rgba(241,237,231,.45);font-size:16px;font-weight:500;white-space:nowrap;transition:background .25s,border-color .25s,transform .25s var(--ease)}
+.btn:hover{border-color:var(--fg);transform:translateY(-2px)}
+.btn.p{background:var(--fg);color:#140504;border-color:var(--fg)}
+.btn.p:hover{background:#fff}
+.btn.sm{min-height:40px;padding:0 17px;font-size:14px}
 .btn:focus-visible{border-radius:999px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
 
-.nav{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .w{display:flex;justify-content:space-between;align-items:center;height:68px}
-.nav b{font-weight:600;font-size:15px}
+.nav{position:sticky;top:0;z-index:30;background:rgba(5,3,3,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav .w{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font:var(--it);font-size:29px;padding-bottom:4px}
 .nav nav{display:flex;align-items:center;gap:28px;font-size:14px;color:var(--mute)}
 .nav nav a:not(.btn){padding:10px 0;transition:color .2s}
 .nav nav a:not(.btn):hover{color:var(--fg)}
-.nav .btn{color:#000}
 
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:40px;align-items:center;min-height:calc(100svh - 68px)}
-.hero img{width:100%;height:auto;align-self:end;-webkit-mask-image:linear-gradient(#000 68%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 84%,transparent);mask-image:linear-gradient(#000 68%,transparent),linear-gradient(90deg,transparent,#000 12%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
-.eb{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-h1{font-weight:600;font-size:clamp(40px,min(5vw,8.1vh),62px);line-height:1.04;letter-spacing:-.045em;margin:18px 0 22px}
-h1 em{font-style:normal;font-weight:300;color:var(--mute)}
-.lead{font-size:19px;color:var(--mute);max-width:520px;margin-bottom:32px;text-wrap:pretty}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
+.glow{position:relative;isolation:isolate;background:linear-gradient(#050303,#220806 22%,#5f110b 46%,#b32a1c 66%,#4a0e09 86%,#050303)}
+.glow:before{content:"";position:absolute;inset:0;z-index:-1;background:url(media/grain.webp) 0 0/220px;mix-blend-mode:overlay;opacity:.5;pointer-events:none}
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;container-type:inline-size;padding-top:clamp(20px,4svh,44px)}
+.name{--n:min(41cqw,34svh);font:var(--big);font-size:var(--n);line-height:.74;letter-spacing:-.01em;padding-top:.02em;background:linear-gradient(rgba(241,237,231,.84),rgba(241,237,231,.84)),url(media/grain.webp) 0 0/220px;-webkit-background-clip:text;background-clip:text;color:transparent;animation:up .9s var(--ease) both}
+.hero img{width:calc(var(--n)*1.72);--n:min(41cqw,34svh);height:auto;margin-top:calc(var(--n)*-.13);animation:up 1.1s .08s var(--ease) both}
+@media (min-width:700px){.m{display:none}}
+@keyframes up{from{transform:translateY(26px)}}
+h1{font:var(--it);font-size:clamp(46px,7cqw,84px);line-height:.98;letter-spacing:-.015em;margin-top:calc(min(41cqw,34svh)*-.42);position:relative;text-shadow:0 2px 26px rgba(60,8,4,.7)}
+.lead{font-size:19px;max-width:590px;margin:18px 0 24px;text-wrap:balance}
 
-section{border-top:1px solid var(--line);padding-top:80px!important;padding-bottom:80px!important}
-.hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin-bottom:34px}
-h2{font-size:clamp(28px,3.2vw,40px);font-weight:500;letter-spacing:-.035em;line-height:1.1;text-wrap:balance}
-.hd p{color:var(--mute);font-size:15px}
+section{padding-top:96px!important;padding-bottom:20px!important}
+#work{padding-top:64px!important;padding-bottom:90px!important}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:10px 28px;flex-wrap:wrap;margin-bottom:30px}
+h2{font:var(--big);font-size:clamp(46px,6.4vw,82px);text-transform:uppercase;letter-spacing:-.005em}
+.hd p{color:var(--mute);max-width:430px;text-wrap:pretty}
+.glow .hd p,.glow figcaption span,.glow .ways span,.glow footer{color:#f3d9d3}
+.end{background:linear-gradient(#050303,#3a0b07 42%,#7d1a10 78%,#a8281b)}
+.end .ways a{border-color:rgba(243,217,211,.25)}
 
-.works{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 14px}
-.works figure{flex:0 0 calc((100% - 28px)/3)}
-.works video{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:var(--card)}
-.v{position:relative}
-.v button{position:absolute;inset:0;width:100%;border:0;border-radius:14px}
-.v button:before{content:"";position:absolute;left:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.78);box-shadow:0 0 0 1px rgba(255,255,255,.4);transition:transform .25s var(--ease)}
-.v button:after{content:"";position:absolute;left:29px;bottom:26px;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
-.v button:focus-visible{outline-offset:-4px}
-.v button:hover:before{transform:scale(1.12)}
-.works b{display:block;margin-top:12px;font-size:14px;font-weight:500;line-height:1.35}
-.works span{font-size:13px;color:var(--mute)}
+.works{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 14px}
+.works.t{grid-template-columns:repeat(3,1fr)}
+.v{display:block;position:relative;width:100%;border-radius:16px;overflow:hidden;background:var(--card);transition:transform .4s var(--ease)}
+.v:hover{transform:translateY(-4px)}
+.v video{width:100%;aspect-ratio:9/16;object-fit:cover;pointer-events:none}
+.v i{position:absolute;left:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:rgba(5,3,3,.78);box-shadow:0 0 0 1px rgba(255,255,255,.4);display:grid;place-items:center;transition:transform .25s var(--ease)}
+.v svg{width:20px;fill:#fff;margin-left:2px}
+.v:hover i{transform:scale(1.12)}
+.v:focus-visible{border-radius:16px}
+figcaption b{display:block;margin-top:12px;font-weight:600;line-height:1.35}
+figcaption span{font-size:14px;color:var(--mute)}
+.works.a{grid-template-columns:81fr 256fr;align-items:start}
+.wide video{aspect-ratio:16/9}
 
-.offer{display:grid;grid-template-columns:240px minmax(0,1fr) auto;gap:4px 32px;align-items:center;border-bottom:1px solid var(--line);padding:22px 0}
+.stats{display:grid;grid-template-columns:repeat(2,auto) minmax(0,1fr);gap:24px 52px;align-items:end;margin-top:44px;padding:30px 0;border:solid var(--line);border-width:1px 0}
+.stats b{display:block;font:var(--big);font-size:clamp(52px,6vw,78px);line-height:.85;color:var(--red);margin-bottom:10px}
+.stats div{font-size:15px;max-width:230px}
+.stats p{color:var(--mute);font-size:15px;justify-self:end;max-width:340px;text-wrap:pretty}
+.more{display:inline-block;margin-top:26px;font:var(--it);font-size:28px;border-bottom:1px solid var(--red);padding-bottom:3px}
+.more:hover{color:#fff;border-color:#fff}
+
+.offer{display:grid;grid-template-columns:60px minmax(0,1fr) auto 22px;gap:0 24px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0;transition:padding .35s var(--ease)}
 .offer:first-child{border-top:1px solid var(--line)}
-.offer h3{font-size:20px;font-weight:500;letter-spacing:-.01em}
-.offer p{color:var(--mute);text-wrap:pretty}
+.offer:hover{padding-left:12px}
+.offer img{width:60px;height:80px;object-fit:cover;border-radius:9px}
+.offer b{display:block;font:var(--it);font-size:32px}
+.offer span span{display:block;color:var(--mute);margin-top:5px;max-width:620px;text-wrap:pretty}
+.offer small{font-size:14px;color:var(--fg)}
+.offer>svg{width:22px;fill:none;stroke:var(--mute);stroke-width:1.8;transition:transform .3s var(--ease),stroke .2s}
+.offer:hover>svg{stroke:var(--fg);transform:translateX(4px)}
+
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.steps li>b{display:block;font:var(--big);font-size:74px;line-height:.8;color:var(--red)}
+.steps h3{font:var(--it);font-size:31px;margin:20px 0 8px;text-wrap:balance}
+.steps p{color:var(--mute);text-wrap:pretty}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);gap:36px 64px;align-items:start}
 .split .hd{display:block;margin:0}
-ol{padding-left:20px;margin-top:22px;color:var(--mute);max-width:340px}
-li{padding:0 0 10px 6px;text-wrap:pretty}
+.split .hd p{margin:18px 0 22px;max-width:360px}
+.split .hd p b{color:var(--fg);font-weight:500}
 .note{color:var(--mute);font-size:14px;margin-top:14px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px}
 .full{grid-column:1/-1}
-label.f{display:block;font-size:14px;font-weight:500}
+label.f{display:block;font-size:15px;font-weight:500}
 fieldset{border:0;padding:0;min-width:0}
-legend{font-size:14px;font-weight:500;padding:0;margin-bottom:10px}
+legend{font-size:15px;font-weight:500;padding:0;margin-bottom:10px}
 .opt{color:var(--mute);font-weight:400}
-.f input,.f textarea{display:block;width:100%;margin-top:10px;font:inherit;font-size:16px;color:var(--fg);background:var(--card);border:1px solid #5e5e66;border-radius:12px;padding:12px 14px}
+.f input,.f textarea{display:block;width:100%;margin-top:10px;font:inherit;font-weight:400;font-size:16px;color:var(--fg);background:var(--card);border:1px solid #74696a;border-radius:12px;padding:12px 14px}
 .f textarea{min-height:120px;resize:vertical}
-.f ::placeholder{color:var(--mute)}
+.f ::placeholder{color:var(--mute);opacity:1}
 .pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pills label{position:relative;cursor:pointer}
 .pills input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.pills span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border:1px solid #5e5e66;border-radius:999px;font-size:14px;transition:border-color .2s}
-.pills label:hover span{border-color:#6b6b70}
-.pills input:checked+span{background:var(--acc);border-color:var(--acc);color:#000}
+.pills span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 10px;border:1px solid #74696a;border-radius:999px;font-size:15px;transition:border-color .2s}
+.pills label:hover span{border-color:var(--fg)}
+.pills input:checked+span{background:var(--fg);border-color:var(--fg);color:#140504;font-weight:500}
 .pills input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}
 form .btns .btn{flex:1 1 200px}
 #done{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-#done pre{font-family:inherit;font-size:14px;line-height:1.5;font-family:inherit;color:var(--mute);white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:18px}
+#done pre{font-family:inherit;font-size:14px;line-height:1.5;color:var(--mute);white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:18px}
 
 details{border-bottom:1px solid var(--line)}
 details:first-of-type{border-top:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-size:18px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-size:18px;font-weight:500}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--mute);font-size:24px;line-height:1.1}
+summary:after{content:"+";color:var(--red);font-size:26px;line-height:1.05;font-weight:400}
 details[open] summary:after{content:"–"}
-details p{color:var(--mute);max-width:720px;padding-bottom:22px}
+details p{color:var(--mute);max-width:720px;padding-bottom:22px;text-wrap:pretty}
 
-.ways a{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);font-size:20px;overflow-wrap:anywhere;transition:padding .35s var(--ease)}
+.ways a{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);font-size:20px;overflow-wrap:anywhere;transition:padding .35s var(--ease)}
 .ways a:first-child{border-top:1px solid var(--line)}
 .ways a:hover{padding-left:12px}
-.ways span{color:var(--mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.ways span{color:var(--mute);font-size:15px}
 
-footer{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:32px!important;padding-bottom:48px!important}
+footer{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;color:var(--mute);font-size:14px;padding-top:64px!important;padding-bottom:44px!important}
+
+dialog{border:0;padding:0;margin:auto;background:none;color:var(--fg);max-width:none;max-height:none}
+dialog::backdrop{background:rgba(5,3,3,.93)}
+#vid{max-width:min(94vw,1100px);max-height:calc(100vh - 132px);max-height:calc(100dvh - 132px);border-radius:14px;background:#000;outline:0}
+#vid.tall{height:calc(100vh - 132px);height:calc(100dvh - 132px);width:auto;aspect-ratio:9/16;object-fit:contain}
+.bar{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
 
 @media (max-width:980px){
  :root{--x:24px}
  .nav nav a:not(.btn){display:none}
- .hero{grid-template-columns:1fr;gap:0;padding-bottom:48px;min-height:0}
- .hero img{order:-1;width:240px;margin:0 auto 12px}
- .works{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--x)*-1);padding:0 var(--x) 12px;scroll-padding:var(--x)}
- .works figure{flex:0 0 min(80vw,320px);scroll-snap-align:start}
+ .hd{margin-bottom:22px}
+ .works:not(.a){display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 calc(var(--x)*-1);padding:4px var(--x) 10px;scroll-padding:var(--x);scrollbar-width:none}
+ .works::-webkit-scrollbar{display:none}
+ .works:not(.a) figure{flex:0 0 min(62vw,270px);scroll-snap-align:start}
+ .works.a{grid-template-columns:1fr}
+ .works.a figure:first-child{order:1}
+ .works.a figure:first-child video{aspect-ratio:4/5}
+ .works.t figure{flex-basis:min(78vw,320px)}
+ .works.t video{aspect-ratio:3/4}
+ .steps{grid-template-columns:1fr 1fr;gap:40px 28px}
  .split{grid-template-columns:1fr}
- .offer{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
- .offer .btn{grid-area:1/2/span 2;min-height:44px;padding:0 18px}
- .offer p{font-size:15px}
- section{padding-top:60px!important;padding-bottom:60px!important}
+ .split .hd p{max-width:520px}
+ .stats{grid-template-columns:auto auto;justify-content:start}
+ .stats p{grid-column:1/-1;justify-self:start;max-width:520px}
+ section{padding-top:76px!important}
 }
-@media (max-width:520px){
+@media (max-width:560px){
+ .hero{padding-top:16px}
+ .hero .btns{width:100%;flex-wrap:nowrap}
+ .hero .btn{flex:1 1 0;padding:0 10px}
+ .lead{font-size:17px;line-height:1.45;margin:12px 0 18px}
+ #work{padding-top:30px!important;padding-bottom:64px!important}
+ #work .hd{margin-bottom:16px}
+ .offer{grid-template-columns:60px minmax(0,1fr) 20px;gap:0 16px}
+ .offer b{font-size:28px}
+ .offer span span{font-size:15px}
+ .offer small{grid-area:2/2;color:var(--mute);margin-top:4px}
+ .offer small:empty{display:none}
+ .offer>svg{grid-area:1/3}
+ .steps{grid-template-columns:1fr;gap:26px}
+ .steps li{display:grid;grid-template-columns:48px 1fr;gap:0 14px}
+ .steps li>b{font-size:62px;grid-row:span 2}
+ .steps h3{margin:0 0 5px;font-size:28px}
  .pills{grid-template-columns:1fr 1fr}
- form{grid-template-columns:1fr}
- .hero{padding-bottom:36px}
- .hero img{width:210px}
- h1{margin:10px 0 14px}
- .lead{font-size:17px;margin-bottom:22px}
- .hero .btn{flex:1 1 auto}
- #work{padding-top:36px!important}
- .ways a{grid-template-columns:1fr;gap:4px;padding:16px 0;font-size:18px}
+ .stats{gap:22px 28px}
+ .ways a{grid-template-columns:104px minmax(0,1fr);font-size:17px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+/* iOS 15 и старые Android: нет cqw и svh */
+@supports not ((width:1cqw) and (height:1svh)){.name,.hero img{--n:min(35vw,34vh)}h1{font-size:clamp(46px,6vw,78px);margin-top:calc(min(35vw,34vh)*-.42)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header class="nav"><div class="w"><b>Davyd</b>
-<nav><a href="#work">Work</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="btn p sm" href="#order">Start a project</a></nav></div></header>
+<header class="nav"><div class="w"><a class="logo" href="#top">davyd.edits</a>
+<nav><a href="#work">Work</a><a href="#services">Services</a><a href="#faq">Questions</a><a href="#contact">Contact</a><a class="btn p sm" href="#order">Start a project</a></nav></div></header>
 
-<main>
-<div class="hero w">
- <div>
-  <p class="eb">Editing, motion &amp; AI video</p>
-  <h1>Raw footage in. <em>Finished reel out.</em></h1>
-  <p class="lead">I edit videos and create motion graphics for creators, brands and apps. No footage? I can make the whole video with AI.</p>
-  <div class="btns"><a class="btn p" href="#order">Start a project</a><a class="btn" href="#work">See my work</a></div>
- </div>
- <img src="media/davyd.webp" width="1000" height="1000" alt="Davyd">
-</div>
+<main id="top">
+<div class="glow">
+<div class="w"><div class="hero">
+ <p class="name" aria-hidden="true">DAVYD</p>
+ <img src="media/davyd.webp" width="969" height="816" alt="Davyd, video editor" fetchpriority="high">
+ <h1>raw footage in, <br class="m">finished reels out</h1>
+ <p class="lead">Reels, product ads and motion graphics for creators, shops and apps. No footage? I can make it with AI.</p>
+ <div class="btns"><a class="btn p" href="#order">Start a project</a><a class="btn" href="#work">See my work</a></div>
+</div></div>
 
 <section id="work" class="w">
- <div class="hd"><h2>Before / after</h2><p>Personal projects, not client work. Press play for sound.</p></div>
- <div class="works">
-  <figure><div class="v"><video src="media/gukesh.mp4" poster="media/gukesh.jpg" playsinline preload="none"></video><button aria-label="Play: Interview, before and after"></button></div><b>Interview</b><span>Captions, photos, sound</span></figure>
-  <figure><div class="v"><video src="media/ai-ceo.mp4" poster="media/ai-ceo.jpg" playsinline preload="none"></video><button aria-label="Play: Podcast edit, before and after"></button></div><b>Podcast edit</b><span>Graphics, big text, sound</span></figure>
-  <figure><div class="v"><video src="media/brucelee.mp4" poster="media/brucelee.jpg" playsinline preload="none"></video><button aria-label="Play: Kinetic type, before and after"></button></div><b>Kinetic type</b><span>Text and shapes in motion</span></figure>
+ <div class="hd"><h2>Before / after</h2><p>Personal projects. Tap for sound.</p></div>
+ <div class="works t">
+  <figure><button class="v" data-v="ai-ceo" data-pick="Edit + motion" aria-label="Play: Podcast edit"><video poster="media/ai-ceo.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Podcast edit</b><span>Graphics, big text, sound</span></figcaption></figure>
+  <figure><button class="v" data-v="gukesh" data-pick="Short-form edit" aria-label="Play: Interview"><video poster="media/gukesh.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Interview</b><span>Captions, photos, sound</span></figcaption></figure>
+  <figure><button class="v" data-v="brucelee" data-pick="Motion design" aria-label="Play: Animated text"><video poster="media/brucelee.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Animated text</b><span>Text and shapes in motion</span></figcaption></figure>
  </div>
+</section>
+</div>
+
+<section id="clients" class="w">
+ <div class="hd"><h2>Client work</h2><p>Videos I made for clients: two talking-head edits, a burger brand and a fitness app.</p></div>
+ <div class="works">
+  <figure><button class="v" data-v="podcast" data-pick="Short-form edit" aria-label="Play: Podcast clip"><video poster="media/podcast.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Podcast clip</b><span>Zooms, keyword captions</span></figcaption></figure>
+  <figure><button class="v" data-v="talking" data-pick="Edit + motion" aria-label="Play: Talking-head ad"><video poster="media/talking.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Talking-head ad</b><span>Captions, motion, sound</span></figcaption></figure>
+  <figure><button class="v" data-v="burger" data-pick="AI video" aria-label="Play: Burger ad"><video poster="media/burger.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Burger ad</b><span>Every shot made with AI</span></figcaption></figure>
+  <figure><button class="v" data-v="fitdine" data-pick="AI video" aria-label="Play: AI influencer"><video poster="media/fitdine.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>AI influencer</b><span>AI character for the FitDine app</span></figcaption></figure>
+ </div>
+ <div class="stats">
+  <div><b>345K</b>YouTube Shorts views in the first 18 days</div>
+  <div><b>5,235</b>people signed up for FitDine in about 3 weeks</div>
+  <p>I built two AI influencers for FitDine from scratch, and this is what they brought in. Numbers from the FitDine team and public YouTube counters, Nov–Dec 2026.</p>
+ </div>
+ <a class="more" href="https://davaraf.github.io/">see the full portfolio</a>
 </section>
 
 <section id="ai" class="w">
- <div class="hd"><h2>Made with AI</h2><p>Every shot is generated. Press play for sound.</p></div>
- <div class="works">
-  <figure><div class="v"><video src="media/burger.mp4" poster="media/burger.jpg" playsinline preload="none"></video><button aria-label="Play: Burger ad"></button></div><b>Burger ad</b><span>AI video, client work</span></figure>
-  <figure><div class="v"><video src="media/foundation.mp4" poster="media/foundation.jpg" style="object-position:bottom" playsinline preload="none"></video><button aria-label="Play: Foundation ad"></button></div><b>Foundation ad</b><span>AI UGC</span></figure>
-  <figure><div class="v"><video src="media/trezz.mp4" poster="media/trezz.jpg" playsinline preload="none"></video><button aria-label="Play: Soda ad"></button></div><b>Soda ad</b><span>AI video</span></figure>
+ <div class="hd"><h2>No footage?</h2><p>Then I make the shots with AI. Nothing in these two ads was filmed.</p></div>
+ <div class="works a">
+  <figure><button class="v" data-v="foundation" data-pick="AI UGC" aria-label="Play: Foundation ad"><video poster="media/foundation.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Foundation ad</b><span>AI presenter, phone-video style</span></figcaption></figure>
+  <figure class="wide"><button class="v" data-v="trezz" data-pick="AI video" aria-label="Play: Soda ad"><video poster="media/trezz.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Soda ad</b><span>AI product video</span></figcaption></figure>
  </div>
 </section>
 
 <section id="services" class="w">
- <div class="hd"><h2>What you can order</h2></div>
- <div class="offers">
-  <article class="offer"><h3>Short-form edit</h3><p>You send the footage. I cut it, add captions and sound, and color-grade it.</p><a class="btn" href="#order" data-pick="Short-form edit" aria-label="Choose: Short-form edit">Choose</a></article>
-  <article class="offer"><h3>Motion design</h3><p>Animated text and graphics for your product or idea.</p><a class="btn" href="#order" data-pick="Motion design" aria-label="Choose: Motion design">Choose</a></article>
-  <article class="offer"><h3>Edit + motion</h3><p>Your footage and custom animation together in one video.</p><a class="btn" href="#order" data-pick="Edit + motion" aria-label="Choose: Edit + motion">Choose</a></article>
-  <article class="offer"><h3>AI video</h3><p>A short ad or story video made with AI. No filming needed.</p><a class="btn" href="#order" data-pick="AI video" aria-label="Choose: AI video">Choose</a></article>
-  <article class="offer"><h3>AI UGC</h3><p>An AI presenter shows your product and talks about it, in the style of a phone video.</p><a class="btn" href="#order" data-pick="AI UGC" aria-label="Choose: AI UGC">Choose</a></article>
+ <div class="hd"><h2>What I can make for you</h2></div>
+ <div>
+  <a class="offer" href="#order" data-pick="Short-form edit"><img src="media/podcast.jpg" width="60" height="80" alt="" loading="lazy"><span><b>short-form edit</b><span>You send the footage. I cut it and add captions, sound and color. Long recording? I can find the best moments in it.</span></span><small>usually 1–2 days</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="offer" href="#order" data-pick="Motion design"><img src="media/t_motion.jpg" width="60" height="80" alt="" loading="lazy"><span><b>motion design</b><span>Animated text and graphics for your product or idea.</span></span><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="offer" href="#order" data-pick="Edit + motion"><img src="media/t_edit.jpg" width="60" height="80" alt="" loading="lazy"><span><b>edit + motion</b><span>Your footage and custom animation together in one video.</span></span><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="offer" href="#order" data-pick="AI video"><img src="media/burger.jpg" width="60" height="80" alt="" loading="lazy"><span><b>AI video</b><span>A short ad or a short story, no filming needed. For ads I can make a few different openings to test.</span></span><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <a class="offer" href="#order" data-pick="AI UGC"><img src="media/foundation.jpg" width="60" height="80" alt="" loading="lazy"><span><b>AI UGC</b><span>An AI presenter shows your product and talks about it, as if filmed on a phone.</span></span><small></small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
  </div>
 </section>
 
+<section id="how" class="w">
+ <div class="hd"><h2>How it works</h2></div>
+ <ol class="steps">
+  <li><b>1</b><h3>send a clip or an idea</h3><p>I’ll tell you what I’d do with it. That part is free.</p></li>
+  <li><b>2</b><h3>get a price and a date</h3><p>I reply within a day. Nothing starts until you say yes.</p></li>
+  <li><b>3</b><h3>pay half and I start</h3><p>You see the full video with a watermark first. Two rounds of changes are included.</p></li>
+  <li><b>4</b><h3>approve it, pay the rest</h3><p>You get the clean file, ready to post.</p></li>
+ </ol>
+</section>
+
 <section id="order" class="split w">
- <div class="hd"><h2>Start a project</h2>
-  <ol><li>Send me your idea.</li><li>I reply within a day. Once I know what you need, you get a price and a delivery date.</li><li>I start only after you say yes.</li></ol></div>
+ <div class="hd"><h2>Tell me about your video</h2>
+  <p>A couple of sentences is enough. <b>Not sure what you need?</b> Send a clip or an idea and I’ll tell you what I’d do with it, free.</p>
+  <p>Don’t want to fill in a form?</p>
+  <div class="btns"><a class="btn sm" href="https://wa.me/380635227711?text=Hi%20Davyd%2C%20I%20need%20a%20video">Message me on WhatsApp</a><a class="btn sm" href="https://ig.me/m/davyd.edits">Instagram</a></div></div>
  <form id="form">
+  <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
   <fieldset class="full"><legend>What do you need?</legend><div class="pills">
    <label><input type="radio" name="Service" value="Short-form edit" required><span>Short-form edit</span></label>
    <label><input type="radio" name="Service" value="Motion design"><span>Motion design</span></label>
@@ -197,10 +276,10 @@ footer{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;c
   <label class="f full">About the video<textarea name="Project" required maxlength="1500" placeholder="What’s it for? How long should it be? What style do you like?"></textarea></label>
   <label class="f full">Link to footage or product <span class="opt">optional</span><input name="Link" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Google Drive, Dropbox, your shop…"></label>
   <label class="f full">Where should I reply?<input name="Reply to" id="reply" required autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Email, WhatsApp or @Instagram"></label>
-  <label class="f">Your name <span class="opt">optional</span><input name="Name" autocomplete="name"></label>
+  <label class="f">Name <span class="opt">optional</span><input name="Name" autocomplete="name"></label>
   <label class="f">Budget <span class="opt">optional</span><input name="Budget" placeholder="A rough number"></label>
-  <div class="full"><div class="btns"><button class="btn p" id="send">Send request</button><button class="btn" id="viawa" value="wa">Use WhatsApp instead</button></div>
-  <p class="note" id="note" role="status">Your request goes to my email through Web3Forms.</p></div>
+  <div class="full"><div class="btns"><button class="btn p" id="send">Send request</button><button class="btn" id="viawa" value="wa">Send it on WhatsApp</button></div>
+  <p class="note" id="note" role="status">I’ll reply within a day. The form reaches my email through Web3Forms.</p></div>
   <div id="done" class="full" hidden><pre id="brief"></pre><div class="btns"><button type="button" class="btn sm" id="copy">Copy text</button><a class="btn sm" id="wa">WhatsApp</a><a class="btn sm" id="mail">Email</a><a class="btn sm" href="https://t.me/david_rafaelian">Telegram</a></div></div>
  </form>
 </section>
@@ -208,36 +287,69 @@ footer{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;c
 <section id="faq" class="split w">
  <div class="hd"><h2>Questions</h2></div>
  <div>
- <details><summary>How much does it cost?</summary><p>It depends on the length, the style and how much work the video needs. Tell me what you have in mind and you get a price before I start. No work begins until you say yes.</p></details>
- <details><summary>What if I don’t like the first version?</summary><p>Tell me what’s off and I’ll change it. We agree on how many revision rounds are included before I start.</p></details>
- <details><summary>How long does it take?</summary><p>You get a delivery date together with the price. If you have a deadline, mention it in the form and I’ll tell you whether it’s realistic.</p></details>
- <details><summary>How do I pay?</summary><p>We agree on the payment method and when you pay before I start.</p></details>
+ <details><summary>How much does it cost?</summary><p>It depends on the length, the style and how much work the video needs. Tell me your idea, and your budget if you have one. You get a price before I start.</p></details>
+ <details><summary>How long does it take?</summary><p>A short edit usually takes 1–2 days, counted from when I have your footage and the first payment. Motion design and AI videos can take longer, so you get the exact date together with the price.</p></details>
+ <details><summary>What if I don’t like the first version?</summary><p>Tell me what’s off and I’ll change it. Two rounds of changes are included. Send all your notes for a round in one message. Need more after that? I’ll tell you the price first.</p></details>
+ <details><summary>How do I pay?</summary><p>Half before I start, half when you’re happy with the video. You see the full video with a watermark first, and get the clean file after the second payment.</p></details>
+ <details><summary>Can we work together every month?</summary><p>Yes. Start with one video. If you like it, we’ll agree on how many you need a month and when you get them. One-off videos are welcome too.</p></details>
+ <details><summary>Who will I be talking to?</summary><p>Me. I’m Davyd, a video editor in Budapest. There’s no agency in between. You can reach me on Instagram, WhatsApp, Telegram or by email, in English, Ukrainian or Russian. I reply within a day.</p></details>
+ <details><summary>What do I need to send?</summary><p>For an edit, a Google Drive, Dropbox or WeTransfer link to your footage. For an AI video, a link to your product or a few clear photos, so I can match how it really looks. You can also send them after we talk.</p></details>
+ <details><summary>What happens to my footage?</summary><p>I use it only for your video. If I’d like to show the result in my portfolio, I’ll ask you first.</p></details>
  <details><summary>Does AI UGC look real?</summary><p>It’s made to look like a video shot on a phone, and the foundation ad above shows the level you can expect. The presenter is AI, so don’t present it as a real customer review. Some platforms and countries also ask you to label AI ads.</p></details>
- <details><summary>What do I need to send?</summary><p>For an edit, a Google Drive, Dropbox or WeTransfer link to your footage. For an AI video, a link to your product or a few photos. You can also send them after we talk.</p></details>
- <details><summary>What if I only need one video?</summary><p>That’s fine. One-off projects are welcome.</p></details>
  </div>
 </section>
 
+<div class="glow end">
 <section id="contact" class="split w">
  <div class="hd"><h2>Or just message me</h2></div>
  <div class="ways">
-  <a href="https://wa.me/380635227711"><span>WhatsApp</span>+380 63 522 7711</a>
+  <a href="https://ig.me/m/davyd.edits"><span>Instagram</span>@davyd.edits</a>
+  <a href="https://wa.me/380635227711?text=Hi%20Davyd%2C%20I%20need%20a%20video"><span>WhatsApp</span>+380 63 522 7711</a>
   <a href="https://t.me/david_rafaelian"><span>Telegram</span>@david_rafaelian</a>
-  <a href="https://www.linkedin.com/in/davyd-rafaelian/"><span>LinkedIn</span>davyd-rafaelian</a>
   <a href="mailto:ddrafaelian2009@gmail.com"><span>Email</span>ddrafaelian2009@gmail.com</a>
+  <a href="https://www.linkedin.com/in/davyd-rafaelian/"><span>LinkedIn</span>davyd-rafaelian</a>
  </div>
 </section>
+
+<footer class="w"><span>© 2026 Davyd</span><span>Video editing, motion &amp; AI video</span></footer>
+</div>
 </main>
 
-<footer class="w"><span>© 2026 Davyd</span><span>Video editor &amp; AI video creator</span></footer>
+<dialog id="player" aria-label="Video"><video id="vid" controls playsinline></video><div class="bar"><button class="btn sm" id="close">Close</button><button class="btn p sm" id="like">I want one like this</button></div></dialog>
 
 <script>
 const EMAIL='ddrafaelian2009@gmail.com',WA='380635227711', // те же контакты, что в портфолио
  KEY='a83dbbc6-d17b-4fe6-86bd-e6514f37d1a6'; // ключ Web3Forms, он публичный; без него форма сразу предлагает запасной путь
-const $=id=>document.getElementById(id),videos=document.querySelectorAll('video');
-document.querySelectorAll('[data-pick]').forEach(a=>a.onclick=()=>{document.querySelector(`[name=Service][value="${a.dataset.pick}"]`).checked=true});
-document.querySelectorAll('.v button').forEach(b=>b.onclick=()=>{const v=b.previousElementSibling;b.hidden=true;v.controls=true;v.ariaLabel=b.ariaLabel.slice(6);v.play();v.focus()});
-videos.forEach(v=>v.onplay=()=>videos.forEach(o=>o!==v&&o.pause()));
+const $=id=>document.getElementById(id),dlg=$('player'),vid=$('vid');
+const pick=s=>{document.querySelector(`[name=Service][value="${s}"]`).checked=true;save()};
+const save=()=>{try{sessionStorage.draft=JSON.stringify([...new FormData($('form'))])}catch{}};
+document.querySelectorAll('a[data-pick]').forEach(a=>a.onclick=()=>pick(a.dataset.pick));
+// карточки: пока видны, крутится немой отрывок; по нажатию открывается весь ролик со звуком
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData;
+const see=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:on})=>{
+ if(on&&!v.src)v.src=`media/p_${v.parentNode.dataset.v}.mp4`;
+ on?v.play().catch(()=>{}):v.pause();
+}),{threshold:.35});
+const loops=document.querySelectorAll('.v video'),watch=()=>still||loops.forEach(v=>{see.unobserve(v);see.observe(v)});
+watch();
+let service,after;
+document.querySelectorAll('.v').forEach(b=>b.onclick=()=>{
+ service=b.dataset.pick;after=null;
+ vid.className=b.parentNode.className?'':'tall';
+ vid.poster=`media/${b.dataset.v}.jpg`;vid.src=`media/${b.dataset.v}.mp4`;
+ see.disconnect();loops.forEach(v=>v.pause()); // пока открыт ролик, отрывки стоят
+ history.pushState(1,'');dlg.showModal();vid.play().catch(()=>{});
+});
+// «назад» на телефоне закрывает ролик, а не уводит с сайта
+const shut=()=>history.back();
+if(history.state)history.replaceState(null,'');
+onpopstate=()=>{if(dlg.open)dlg.close()};
+dlg.oncancel=e=>{e.preventDefault();shut()};
+dlg.onclose=()=>{vid.pause();vid.removeAttribute('src');vid.load();watch();after?.()};
+dlg.onclick=e=>{if(e.target===dlg)shut()};
+$('close').onclick=shut;
+$('like').onclick=()=>{pick(service);after=()=>setTimeout(()=>$('order').scrollIntoView(),60);shut()};
+vid.onended=()=>vid.load(); // в конце снова обложка, а не чёрный кадр
 // после возврата из WhatsApp телефон может перезагрузить страницу
 try{for(const [k,v] of JSON.parse(sessionStorage.draft||'[]'))$('form').elements[k].value=v}catch{}
 const brief=d=>[...d].filter(([,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join('\n');
@@ -253,27 +365,29 @@ const fallback=(text,service,note)=>{
  $('note').textContent=note;$('done').hidden=false;
  $('done').scrollIntoView({block:'nearest'});
 };
+$('form').oninput=e=>{e.target.setCustomValidity('');$('done').hidden=true;save()};
+for(const f of [$('reply'),$('form').elements.Project])f.onchange=()=>f.setCustomValidity(f.value&&!f.value.trim()?'Please write something here':'');
 $('form').onsubmit=async e=>{
  e.preventDefault();
  $('note').style.color='var(--fg)'; // итог отправки должен быть заметен
  const d=new FormData(e.target),text=brief(d),service=d.get('Service');
- try{sessionStorage.draft=JSON.stringify([...d])}catch{}
  if(e.submitter?.value==='wa'){
   fallback(text,service,'Almost done: press send in WhatsApp. Nothing opened? Copy the text and send it to me here:');
   location.href=$('wa').href; // в той же вкладке: браузер Instagram может блокировать новые окна
   return;
  }
  $('send').disabled=true;$('send').textContent='Sending…';$('done').hidden=true;
+ const stop=new AbortController,timer=setTimeout(()=>stop.abort(),20000);
  try{
   const reply=d.get('Reply to').trim();
   d.append('access_key',KEY);d.append('subject','New project: '+service);d.append('from_name','Order page');
   if(/^\S+@\S+\.\S+$/.test(reply))d.append('replyto',reply);
-  const res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:d});
+  const res=await fetch('https://api.web3forms.com/submit',{method:'POST',body:d,signal:stop.signal});
   if(!res.ok||!(await res.json()).success)throw 0;
   e.target.reset();try{sessionStorage.removeItem('draft')}catch{}
   $('note').textContent='Sent. I’ll reply within a day.';
  }catch{fallback(text,service,'It didn’t send. Copy the text and send it to me here:')}
- $('send').disabled=false;$('send').textContent='Send request';
+ clearTimeout(timer);$('send').disabled=false;$('send').textContent='Send request';
 };
 $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText($('brief').textContent);$('copy').textContent='Copied'}
