@@ -354,7 +354,8 @@ const shut=()=>history.back();
 if(history.state)history.replaceState(null,'');
 onpopstate=()=>{if(dlg.open)dlg.close();after?.();after=null};
 dlg.oncancel=e=>{e.preventDefault();shut()};
-dlg.onclose=()=>{vid.pause();vid.removeAttribute('src');vid.load();watch()};
+dlg.onclose=()=>{if(dlg.open)return; // уже открыли следующий ролик, событие от прошлого опоздало
+ vid.pause();vid.removeAttribute('src');vid.load();watch()};
 dlg.onclick=e=>{if(e.target===dlg)shut()};
 $('close').onclick=shut;
 $('like').onclick=()=>{
