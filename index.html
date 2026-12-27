@@ -78,12 +78,6 @@ figcaption span{font-size:14px;color:var(--mute)}
 .works.a{grid-template-columns:81fr 256fr;align-items:start}
 .wide video{aspect-ratio:16/9}
 
-.stats{display:grid;grid-template-columns:repeat(2,auto) minmax(0,1fr);gap:24px 52px;align-items:end;margin-top:44px;padding:30px 0;border:solid var(--line);border-width:1px 0}
-.stats b{display:block;font:var(--big);font-size:clamp(52px,6vw,78px);line-height:.85;color:var(--red);margin-bottom:10px}
-.stats div{font-size:15px;max-width:230px}
-.stats p{color:var(--mute);font-size:15px;justify-self:end;max-width:340px;text-wrap:pretty}
-.more{display:inline-block;margin-top:26px;font:var(--it);font-size:28px;border-bottom:1px solid var(--red);padding-bottom:3px}
-.more:hover{color:#fff;border-color:#fff}
 
 .offer{display:grid;grid-template-columns:60px minmax(0,1fr) auto 22px;gap:0 24px;align-items:center;border-bottom:1px solid var(--line);padding:16px 0;transition:padding .35s var(--ease)}
 .offer:first-child{border-top:1px solid var(--line)}
@@ -160,8 +154,6 @@ dialog::backdrop{background:rgba(5,3,3,.93)}
  .steps{grid-template-columns:1fr 1fr;gap:40px 28px}
  .split{grid-template-columns:1fr}
  .split .hd p{max-width:520px}
- .stats{grid-template-columns:auto auto;justify-content:start}
- .stats p{grid-column:1/-1;justify-self:start;max-width:520px}
  section{padding-top:76px!important}
 }
 @media (max-width:560px){
@@ -182,7 +174,6 @@ dialog::backdrop{background:rgba(5,3,3,.93)}
  .steps li>b{font-size:62px;grid-row:span 2}
  .steps h3{margin:0 0 5px;font-size:28px}
  .pills{grid-template-columns:1fr 1fr}
- .stats{gap:22px 28px}
  .ways a{grid-template-columns:104px minmax(0,1fr);font-size:17px}
 }
 /* iOS 15 и старые Android: нет cqw и svh */
@@ -222,12 +213,6 @@ dialog::backdrop{background:rgba(5,3,3,.93)}
   <figure><button class="v" data-v="burger" data-pick="AI video" aria-label="Play: Burger ad"><video poster="media/burger.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>Burger ad</b><span>Every shot made with AI</span></figcaption></figure>
   <figure><button class="v" data-v="fitdine" data-pick="AI video" aria-label="Play: AI influencer"><video poster="media/fitdine.jpg" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button><figcaption><b>AI influencer</b><span>Made for the FitDine app</span></figcaption></figure>
  </div>
- <div class="stats">
-  <div><b>345K</b>YouTube Shorts views in the first 18 days</div>
-  <div><b>5,235</b>people signed up for FitDine in about 3 weeks</div>
-  <p>I built two AI influencers for FitDine from scratch. Numbers from the FitDine team and public YouTube counters, Nov–Dec 2026.</p>
- </div>
- <a class="more" href="https://davaraf.github.io/">see the full portfolio</a>
 </section>
 
 <section id="ai" class="w">
